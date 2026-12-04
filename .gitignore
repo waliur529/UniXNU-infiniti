@@ -13,3 +13,10 @@ __pycache__/
 *.a
 *.log
 local.toml
+
+# iOSOnAnd tracker & local secrets
+.env
+.env.*
+cli.mjs
+TRACKER_QUEUE.md
+*.ipsw
