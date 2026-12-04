@@ -69,7 +69,8 @@ def prepare(device=DEVICE, source=None):
                                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0 if local and (source / path / '.git').exists() else False
                 if has_commit:
                     git('config', key.removesuffix('.path') + '.url', source / path, cwd=tree)
-            git('-c', 'protocol.file.allow=always', 'submodule', 'update', '--init', '--recursive', cwd=tree)
+            sub_paths = [e.split(maxsplit=1)[1] for e in entries.splitlines() if e.split(maxsplit=1)[1] != 'drivers/NativeMetal']
+            git('-c', 'protocol.file.allow=always', 'submodule', 'update', '--init', '--recursive', '--', *sub_paths, cwd=tree)
         git('apply', '--check', patch, cwd=tree)
         git('apply', patch, cwd=tree)
         tree.rename(target)
