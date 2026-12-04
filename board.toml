@@ -1,11 +1,11 @@
 [board]
-name = "fairlady"
+name = "infiniti"
 soc = "SM8850"
-description = "OnePlus 15T (fairlady) PLZ110: UniXNU bring-up"
+description = "OnePlus 15 (infiniti) PLK110/CPH2747: UniXNU bring-up"
 kit = "fairlady"
 
 [kernel]
-defconfig = "fairlady_defconfig"
+defconfig = "infiniti_defconfig"
 source_only = true
 archives = [
   "build-corecrypto-14.py",
@@ -21,10 +21,10 @@ archives = [
 ]
 
 [payload]
-volume = "UNIXNU15T"
+volume = "UNIXNU15"
 size_mib = 180
 loader = "firmware"
-title = "OnePlus 15T (fairlady) UniXNU"
+title = "OnePlus 15 (infiniti) UniXNU"
 dram_size = "0x100000000"
 timeout = 10
 kernel_args = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "native-ufs-root=1", "sheng-pmgr=2", "-apfs_shared_datavolume", "sheng-data-persist=0", "offline-mobile-graphics-load=1", "offline-legacy-register=1", "offline-legacy-gop=1", "offline-legacy-phase=4", "offline-legacy-unit-scale=3", "offline-legacy-pm=1", "offline-legacy-validate=1", "offline-legacy-transfer=1", "offline-legacy-cpu-present=1", "sheng-vsync=60"]
@@ -42,9 +42,9 @@ expected_fd_sha256 = "a3d0dc3512330a134948cc1d69ad0fa30bc1acbdd804c0994901f03b31
 expected_shim_sha256 = "d5f4fee511a81b3c69c232734119ad3484651dcdda94b224f337dbb3bd7505e8"
 
 [firmware]
-config = "fairlady"
-dsc = "Platforms/OnePlus/fairladyPkg/fairlady.dsc"
-fd = "Build/fairladyPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+config = "infiniti"
+dsc = "Platforms/OnePlus/infinitiPkg/infiniti.dsc"
+fd = "Build/infinitiPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
 submodules = [
   "Binaries",
   "Common/Mu",
@@ -64,8 +64,8 @@ packages = [
 ]
 
 [firmware.defines]
-DEVICE_MODEL = "fairlady"
+DEVICE_MODEL = "infiniti"
 ENABLE_SECUREBOOT = "0"
 MEMORY_PROTECTION = "TRUE"
 SHIP_MODE = "FALSE"
-BUILDID_STRING = "fairlady-unixnu-20261022"
+BUILDID_STRING = "infiniti-unixnu-20261204"

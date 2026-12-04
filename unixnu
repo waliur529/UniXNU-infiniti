@@ -82,7 +82,7 @@ def main():
     os.environ.setdefault('UNIXNU_OUT', str(DEVICE / 'out'))
     uefi = DEVICE.parent / 'Mu-Silicium'
     if uefi.is_dir():
-        output = DEVICE / 'out/fairlady/uefi-build'
+        output = DEVICE / 'out/infiniti/uefi-build'
         if not os.path.lexists(uefi / 'Build'):
             output.mkdir(parents=True, exist_ok=True)
             (uefi / 'Build').symlink_to(os.path.relpath(output, uefi), target_is_directory=True)
