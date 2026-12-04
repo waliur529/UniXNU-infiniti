@@ -38,8 +38,8 @@ root_match_volume_uuid = "DADD93F8-DBBF-4B17-A1DF-0F11E64172F7"
 
 [bootimg]
 embed_payload = true
-expected_fd_sha256 = "a3d0dc3512330a134948cc1d69ad0fa30bc1acbdd804c0994901f03b31e1047b"
-expected_shim_sha256 = "d5f4fee511a81b3c69c232734119ad3484651dcdda94b224f337dbb3bd7505e8"
+expected_fd_sha256 = "79b2d94cc30202505e548987848c56316f2e462f2f8f6e0805ef9dcd02824484"
+expected_shim_sha256 = "0f412999b77f8daa884d0a26b3875306b1387c9e40cd599caadb060c252075a4"
 
 [firmware]
 config = "infiniti"
