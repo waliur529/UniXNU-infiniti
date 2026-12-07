@@ -1,19 +1,19 @@
-# UniXNU-fairlady (OnePlus 15T / SM8850)
+# UniXNU-infiniti (OnePlus 15 / SM8850)
 
-OnePlus 15T（fairlady / PLZ110）的 UniXNU 适配，当前使用 iOS 21H461 用户态。
+UniXNU port for the OnePlus 15 (codenamed "infiniti" / model PLK110), currently utilizing the iOS 21H461 userspace.
 
-## 当前状态
+## Current Status
 
-| 功能 | 状态 |
+| Feature | Status |
 | --- | --- |
-| 系统启动 | 已实测进入 Hello 页面 |
-| 显示 | 已有系统画面；刷新性能仍需完善 |
-| 实体按键与触控 | 已接入并有实测反馈，持续稳定性待验证 |
-| 内存与 Data | 4 GiB CPU RAM、1 GiB RAM Data；当前物理盘写入关闭 |
-| GPU 基础链路 | CP、受限 2D、用户 BO、IOSurface 共享页导入及 GPU 扫描输出已分阶段验证 |
-| Metal / 系统 GPU 合成 | compute 命令缓冲仍停在 Committed，系统 Metal 合成与 60 fps 尚未通过验收 |
+| System Boot | Verified to reach the "Hello" setup screen |
+| Display | System UI is visible; refresh performance requires further optimization |
+| Physical Buttons & Touch | Integrated and functional; long-term stability remains to be verified |
+| Memory & Data | 4 GiB CPU RAM, 1 GiB RAM-based Data partition; physical disk writes are currently disabled |
+| GPU Basic Pipeline | CP (Command Processor), restricted 2D, user-space Buffer Objects (BO), IOSurface shared-page import, and GPU scan-out have been verified in stages |
+| Metal / System GPU Compositing | Compute command buffers currently stall at the "Committed" state; system-wide Metal compositing and 60 fps operation are not yet fully functional |
 
-当前测试候选为 **Run227**：逐秒输出调度器与提交路径的阶段摘要，等待实机反馈。
-当前排查重点是 metal2vulkan 调度器交接后的停滞。
+The current test candidate is **Run227**, which outputs a second-by-second summary of the scheduler and submission path; awaiting feedback from the device.
+Current troubleshooting is focused on a stall occurring after the handoff within the `metal2vulkan` scheduler.
 
-镜像配对与测试说明见[当前 boot](docs/current-boot.md)，构建限制、阶段记录与历史资料见[文档导航](docs/README.md)。
+For image pairing and testing instructions, refer to [Current Boot](docs/current-boot.md). For build constraints, phase logs, and historical documentation, see the [Documentation Index](docs/README.md).
