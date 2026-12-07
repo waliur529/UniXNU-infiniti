@@ -1,6 +1,6 @@
 # UniXNU-infiniti (OnePlus 15 / SM8850)
 
-UniXNU port for the OnePlus 15 (codenamed "infiniti" / model PLK110), currently utilizing the iOS 21H461 userspace.
+UniXNU port for the OnePlus 15 (codenamed "infiniti" / model PLK110), currently utilizing the iOS 27.2 (24B119) userspace.
 
 ## Current Status
 
