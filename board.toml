@@ -15,8 +15,6 @@ archives = [
   "build-native-aes.py",
   "build-native-aes-bindings.py",
   "build-fairlady-watchdog-compat.py",
-  "build-fairlady-display.py",
-  "build-fairlady-platform-power.py",
 ]
 
 [payload]
