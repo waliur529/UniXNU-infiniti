@@ -14,7 +14,6 @@ archives = [
   "build-arm-platform.py",
   "build-native-aes.py",
   "build-native-aes-bindings.py",
-  "build-verified-root-probe.py",
   "build-fairlady-ram-data.py",
   "build-fairlady-watchdog-compat.py",
   "build-fairlady-display.py",
