@@ -52,7 +52,7 @@ def main():
     command.extend([
         '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-c99-designator',
         '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
-        '-Wno-unnecessary-virtual-specifier', '-I', str(SOURCE.parent),
+        '-Wno-unknown-warning-option', '-I', str(SOURCE.parent),
         '-I', str(ROOT / '.cache/xnu-work/osfmk'),
     ])
     (OUTPUT / 'compile-command.json').write_text(json.dumps(command, indent=2) + '\n')

@@ -212,7 +212,7 @@ def main():
         elif not argument.startswith('-W'):
             command.append(argument)
         index += 1
-    command += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unnecessary-virtual-specifier',
+    command += ['-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', '-Wno-unknown-warning-option',
                 '-Wno-c99-designator', '-Wno-reorder-init-list', '-Wno-deprecated-enum-enum-conversion',
                 '-I', str(ROOT / '.cache/xnu-work/osfmk')]
     trace = os.environ.get('XNU_NATIVE_LEGACY_TRACE', '0')
