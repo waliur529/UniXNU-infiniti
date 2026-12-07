@@ -1,0 +1,47 @@
+name: Build UniXNU Kernel (infiniti)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-kernel:
+    runs-on: macos-15
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout UniXNU-infiniti
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check Xcode & Install Dependencies
+        run: |
+          xcodebuild -version
+          brew install llvm mtools dtc
+          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+
+      - name: Build Kernel
+        run: |
+          chmod +x ./unixnu
+          ./unixnu build kernel
+
+      - name: Verify kernel.macho
+        run: |
+          ls -lh out/infiniti/kernel/kernel.macho
+          file out/infiniti/kernel/kernel.macho
+
+      - name: Upload kernel.macho Artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infiniti-kernel-macho
+          path: out/infiniti/kernel/kernel.macho
+          retention-days: 14
+
+      - name: Upload Build Logs (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: infiniti-kernel-logs
+          path: out/infiniti/logs/
+          retention-days: 7
