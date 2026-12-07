@@ -23,6 +23,7 @@ jobs:
       - name: Build Kernel
         run: |
           chmod +x ./unixnu
+          ./unixnu defconfig infiniti_defconfig
           ./unixnu build kernel
 
       - name: Verify kernel.macho
