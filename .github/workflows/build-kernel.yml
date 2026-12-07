@@ -26,6 +26,7 @@ jobs:
           ./unixnu defconfig infiniti_defconfig
           git -C .cache/upstream-* update-index --force-remove drivers/NativeMetal || true
           sed -i "" "s/XNU_NATIVE_VIRTIO_BLOCK:-0/XNU_UFS_VERIFIED_BLOCK:-0/" .cache/upstream-*/scripts/build-xnu-4k-baseline.sh || true
+          export GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"
           ./unixnu build kernel
 
       - name: Verify kernel.macho
