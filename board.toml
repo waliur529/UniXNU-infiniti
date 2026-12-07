@@ -12,8 +12,9 @@ archives = [
   "build-corecrypto-14.py --namespace",
   "build-libpthread-kernel.py",
   "build-arm-platform.py",
-  "build-arm-driver.py SoftwareAES",
-  "build-software-aes-bindings.py",
+  "build-native-aes-bindings.py",
+  "build-native-virtio-bindings.py",
+  "build-verified-root-probe.py",
   "build-fairlady-ram-data.py",
   "build-fairlady-watchdog-compat.py",
   "build-fairlady-display.py",
@@ -69,3 +70,11 @@ ENABLE_SECUREBOOT = "0"
 MEMORY_PROTECTION = "TRUE"
 SHIP_MODE = "FALSE"
 BUILDID_STRING = "infiniti-unixnu-20261204"
+
+[ipsw]
+version = "27.2"
+build = "24B119"
+product = "iPhone19,2"
+device_class = "v63ap"
+chip_id = 0x8160
+board_id = 0xa
