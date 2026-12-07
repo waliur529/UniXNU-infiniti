@@ -24,6 +24,7 @@ jobs:
         run: |
           chmod +x ./unixnu
           ./unixnu defconfig infiniti_defconfig
+          git -C .cache/upstream-* rm --cached -f drivers/NativeMetal || true
           ./unixnu build kernel
 
       - name: Verify kernel.macho
