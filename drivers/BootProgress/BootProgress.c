@@ -1146,3 +1146,49 @@ void boot_progress_ux_exception(int pid, const char *name, int exception, int si
     }
     irq_restore(flags);
 }
+
+/* Weak fallback definitions for Mach-O static kernel linking */
+volatile uint32_t native_ufs_probe_calls __attribute__((weak)) = 0;
+volatile uint32_t native_ufs_matched __attribute__((weak)) = 0;
+volatile uint32_t native_ufs_probe_requested __attribute__((weak)) = 0;
+volatile uint32_t native_ufs_mapped __attribute__((weak)) = 0;
+volatile uint32_t native_ufs_status __attribute__((weak)) = 0;
+volatile uint32_t native_ufs_root_step __attribute__((weak)) = 0;
+const char *volatile native_ufs_root_failure __attribute__((weak)) = 0;
+volatile uint32_t native_ufs_blocks_published __attribute__((weak)) = 0;
+volatile uint64_t native_ufs_block_reads __attribute__((weak)) = 0;
+volatile uint64_t native_ufs_block_failures __attribute__((weak)) = 0;
+volatile int native_owner_data_status __attribute__((weak)) = 0;
+volatile int native_owner_data_stage __attribute__((weak)) = 0;
+volatile int native_owner_data_readonly __attribute__((weak)) = 0;
+unsigned native_owner_data_directories __attribute__((weak)) = 0;
+volatile uint32_t native_ram_block_ready __attribute__((weak)) = 0;
+volatile uint64_t native_ram_block_bytes __attribute__((weak)) = 0;
+volatile uint64_t native_ram_block_writes __attribute__((weak)) = 0;
+volatile uint64_t native_ram_block_failures __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_started __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_opens __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_checks __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_closes __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_rejections __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_boot_stage_writes __attribute__((weak)) = 0;
+volatile uint32_t native_watchdog_compat_boot_stage __attribute__((weak)) = 0;
+volatile uint32_t native_legacy_stage __attribute__((weak)) = 0;
+volatile uint32_t native_legacy_client_calls __attribute__((weak)) = 0;
+volatile uint32_t native_legacy_transfer_calls __attribute__((weak)) = 0;
+volatile int native_legacy_transfer_status __attribute__((weak)) = 0;
+unsigned long cs_native4k_full_blocks __attribute__((weak)) = 0;
+unsigned long cs_native4k_ready_blobs __attribute__((weak)) = 0;
+uint64_t native_init_cache_syscalls __attribute__((weak)) = 0;
+char native_init_cache_discovery[112] __attribute__((weak)) = {0};
+char native_init_cache_failure[112] __attribute__((weak)) = {0};
+volatile int native_owner_cache_status __attribute__((weak)) = 0;
+volatile int native_owner_cache_native_union __attribute__((weak)) = 0;
+volatile uint64_t native_owner_cache_dyld_flags __attribute__((weak)) = 0;
+
+void __attribute__((weak)) native_legacy_progress_line(unsigned l, char *b, size_t c) { (void)l; if (b && c) b[0] = 0; }
+void __attribute__((weak)) native_legacy_wire_progress_line(unsigned l, char *b, size_t c) { (void)l; if (b && c) b[0] = 0; }
+void __attribute__((weak)) native_legacy_scanout_line(char *b, size_t c) { if (b && c) b[0] = 0; }
+void __attribute__((weak)) native_ui_snapshot(void) {}
+void __attribute__((weak)) native_ui_progress_line(unsigned l, char *b, size_t c) { (void)l; if (b && c) b[0] = 0; }
+void __attribute__((weak)) native_lsd_storage_line(char *b, size_t c) { if (b && c) b[0] = 0; }
