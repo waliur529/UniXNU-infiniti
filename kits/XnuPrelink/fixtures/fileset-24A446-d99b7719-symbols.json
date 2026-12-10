@@ -1,0 +1,93 @@
+{
+  "inputs": {
+    "kernelcache_sha256": "d99b7719ad4b367db264a7682806aecaf6e0621c6761d07325a58337319d4238",
+    "entry": "com.apple.kernel"
+  },
+  "functions": [
+    {
+      "original": "0xfffffff00a8e5f50",
+      "original_sha256": "db865c6a301f89e566294e5691275a0c101938bc5cef18b71c1b9838b3260f5f",
+      "native_symbol": "__ZN15IORegistryEntry8fromPathEPKcPK15IORegistryPlanePcPiPS_",
+      "evidence": "AppleImage4 0xfffffff008c17ecc passes x0=\"/chosen\", x2=x3=x4=0 to IORegistryEntry::fromPath"
+    },
+    {
+      "original": "0xfffffff00aa522e4",
+      "original_sha256": "d0458d159f09fa75c49f10b9ac6eabc62a1c80b1f2088082f836d573b88b6a72",
+      "native_symbol": "_SecureDTLookupEntry",
+      "evidence": "AppleImage4 0xfffffff008c23090 passes x0=NULL, x1=\"/chosen\", x2=&entry to SecureDTLookupEntry"
+    },
+    {
+      "original": "0xfffffff00a253864",
+      "original_sha256": "80f140b1506e16b73d72eab5d3f8d7f3a8026b0d9ef82b45f6e0dd1431afa0b5",
+      "native_symbol": "_kernel_thread_start",
+      "evidence": "AppleImage4 0xfffffff008c14528 passes pacia-signed func ptr to _kernel_thread_start before 'panic: failed to allocate thread' and msleep"
+    },
+    {
+      "original": "0xfffffff00a36dfdc",
+      "original_sha256": "ca056ae635131501b1387ca67180971f1d8c28553fd0b28b985fab63eaef9712",
+      "native_symbol": "_lck_mtx_lock",
+      "evidence": "AppleImage4 0xfffffff008c14dd8 calls _lck_mtx_lock (tpidr_el1 + ldaxr/casa fast path)"
+    },
+    {
+      "original": "0xfffffff00a36e064",
+      "original_sha256": "59642dbbd62b445dd6e7e387ff19ef41e867db1a711a247e7859deb3c418507a",
+      "native_symbol": "_lck_mtx_unlock",
+      "evidence": "AppleImage4 0xfffffff008c14e04 calls _lck_mtx_unlock paired with 0xfffffff008c14dd8"
+    },
+    {
+      "original": "0xfffffff00a3735dc",
+      "original_sha256": "615633785e3003f7fa3af59d0405ee664ff6c53fde585d7da7e160f658a05750",
+      "native_symbol": "_current_thread",
+      "evidence": "AppleImage4 worker thread 0xfffffff008c14614 calls _current_thread (mrs x0, tpidr_el1; ret)"
+    },
+    {
+      "original": "0xfffffff00a71bfdc",
+      "original_sha256": "6fc951b257b2a9870c3013f4d985f98cc7cd4ae88882d68749c6c25bd444bc30",
+      "native_symbol": "_wakeup",
+      "evidence": "AppleImage4 worker thread 0xfffffff008c14638 tail-calls _wakeup (mov w1,#0; mov w2,#0; b thread_wakeup_prim)"
+    },
+    {
+      "original": "0xfffffff00a255898",
+      "original_sha256": "05fad2bd00e041846049eaa7c37bb8401796e4df685d1bbcf2860e065ff5ee81",
+      "native_symbol": "_thread_set_thread_name",
+      "evidence": "AppleImage4 0xfffffff008c14538 calls _thread_set_thread_name right after _kernel_thread_start"
+    },
+    {
+      "original": "0xfffffff00a200f44",
+      "original_sha256": "193ae38e71d674bd88f30d8c8b92c29a5ed5230e8dd61bd96458a6abcd855808",
+      "native_symbol": "_kalloc_type_impl_external",
+      "evidence": "AppleImage4 0xfffffff008c17fb0 calls _kalloc_type_impl_external"
+    },
+    {
+      "original": "0xfffffff00a205e1c",
+      "original_sha256": "d8d5638ba23b3973196ca6016d132a2d088cea67bdb12fd13b35f53bd70919a4",
+      "native_symbol": "_lck_mtx_alloc_init",
+      "evidence": "AppleImage4 0xfffffff008c17ffc calls _lck_mtx_alloc_init"
+    },
+    {
+      "original": "0xfffffff00a20f690",
+      "original_sha256": "931eb21e5524bf08098a0c6121f38036d151a7d33bf2651d0de78f50bb899cae",
+      "native_symbol": "_lck_mtx_gate_alloc_init",
+      "evidence": "AppleImage4 0xfffffff008c1800c calls 0-arg _lck_mtx_gate_alloc_init (sets 0x70001 at +0x10)"
+    },
+    {
+      "original": "0xfffffff00a206000",
+      "original_sha256": "ae0ae950ec2a0f7e95d37c05eb3fb1de4d7d4faa8e1ac8cfee708f45953bff23",
+      "native_symbol": "_lck_mtx_lock",
+      "evidence": "AppleImage4 worker thread 0xfffffff008c145f4 calls ctid fast-path _lck_mtx_lock"
+    },
+    {
+      "original": "0xfffffff00a206b38",
+      "original_sha256": "c5a75861ec00ac31d7e2105f425aea32cfc10b2b533370eacce09389228f6595",
+      "native_symbol": "_lck_mtx_unlock",
+      "evidence": "AppleImage4 worker thread 0xfffffff008c14610 calls ctid fast-path _lck_mtx_unlock"
+    },
+    {
+      "original": "0xfffffff00a871144",
+      "original_sha256": "4e6d735e5f2c18daff61dfa0264a8f9df1286f675800b9ecb4be9c13b2a2e8f4",
+      "native_symbol": "__ZN15OSMetaClassBase12safeMetaCastEPKS_PK11OSMetaClass",
+      "evidence": "AppleImage4 0xfffffff008c10f60 calls OSMetaClassBase::safeMetaCast (vtable+0x38 getMetaClass + superClassLink +0x10 walk)"
+    }
+  ],
+  "data": []
+}
